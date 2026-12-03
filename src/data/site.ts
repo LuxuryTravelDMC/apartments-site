@@ -20,12 +20,12 @@ export const site = {
   // The one reason to book here instead of on a platform (shown next to the
   // booking form and in "Γιατί απευθείας" on the homepage).
   directPerk: {
-    title: '[ΠΡΟΝΟΜΙΟ ΑΠΕΥΘΕΙΑΣ ΚΡΑΤΗΣΗΣ]',
-    text: 'π.χ. έκπτωση ή δώρο καλωσορίσματος για όσους κλείνουν εδώ.',
+    title: 'Χαμηλότερη τιμή από τις πλατφόρμες',
+    text: 'Κλείνοντας εδώ πληρώνετε λιγότερο από ό,τι στο Booking.com και στο Airbnb.',
   },
   // "Γιατί απευθείας" on the homepage: three short reasons.
   whyDirect: [
-    { title: '[ΠΡΟΝΟΜΙΟ ΑΠΕΥΘΕΙΑΣ ΚΡΑΤΗΣΗΣ]', text: '[Μία πρόταση: τι κερδίζει ο επισκέπτης.]' },
+    { title: 'Χαμηλότερη τιμή από τις πλατφόρμες', text: 'Κλείνοντας εδώ πληρώνετε λιγότερο από ό,τι στο Booking.com και στο Airbnb.' },
     { title: 'Μιλάτε με τον οικοδεσπότη', text: 'Χωρίς ενδιάμεσους: ρωτάτε ό,τι θέλετε πριν κλείσετε.' },
     { title: '[ΔΕΥΤΕΡΟ ΟΦΕΛΟΣ]', text: '[π.χ. ευέλικτο check-in ή συμβουλές για την περιοχή.]' },
   ],
