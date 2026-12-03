@@ -16,6 +16,7 @@ export const site = {
   // WhatsApp and Viber: the number in international form, digits only
   // (e.g. '306900000000'). Empty = the buttons lead to the contact page.
   messaging: { whatsapp: '', viber: '' },
+  replyHours: '[ΩΡΕΣ, π.χ. 09:00 – 21:00]', // when we answer messages
   // The one reason to book here instead of on a platform (shown next to the
   // booking form and in "Γιατί απευθείας" on the homepage).
   directPerk: {

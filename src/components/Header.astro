@@ -2,7 +2,6 @@
 // The menu at the top: white with a soft shadow, stays at the top while scrolling.
 import { site, nav } from '../data/site';
 import EagleMark from './EagleMark.astro';
-import ChatButtons from './ChatButtons.astro';
 interface Props { theme?: 'city' | 'sea' }
 const { theme } = Astro.props;
 const here = Astro.url.pathname.replace(/\.html$/, '');
@@ -15,11 +14,9 @@ const here = Astro.url.pathname.replace(/\.html$/, '');
     </a>
     <nav aria-label="Κύριο μενού" class="top__nav" id="main-nav">
       {nav.map((n) => <a href={n.href} aria-current={n.href === here ? 'page' : undefined}>{n.label}</a>)}
-      <ChatButtons class="top__navchat" />
       <a class="btn top__navbook" href={theme ? '#book' : '/#book'}>Κράτηση</a>
     </nav>
     <div class="top__right">
-      <ChatButtons compact class="top__chat" />
       <a class="btn top__book" href={theme ? '#book' : '/#book'}>Κράτηση</a>
       <button type="button" class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Άνοιγμα μενού" data-burger>
         <span></span><span></span><span></span>
@@ -60,8 +57,7 @@ const here = Astro.url.pathname.replace(/\.html$/, '');
   .top__nav a[aria-current='page'] { color: var(--pine); box-shadow: inset 0 -3px var(--pine); }
   .top__book { border-radius: 6px; }
   .top__right { display: flex; align-items: center; gap: 12px; }
-  .top__navbook, .top__nav :global(.top__navchat) { display: none; }
-  @media (max-width: 1180px) { .top__right :global(.top__chat) { display: none; } }
+  .top__navbook { display: none; }
   .burger { display: none; position: relative; width: 48px; height: 48px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
   .burger span { position: absolute; left: 12px; width: 24px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .2s, top .35s cubic-bezier(.2,.7,.2,1); }
   .burger span:nth-child(1) { top: 16px; }
@@ -77,8 +73,6 @@ const here = Astro.url.pathname.replace(/\.html$/, '');
     .top__book { display: none; }
     .top__nav .top__navbook { display: flex; margin-top: 20px; min-height: 52px; font-size: 18px; color: var(--white); border-bottom: 0; }
     .top__nav .top__navbook:hover { color: var(--white); }
-    .top__nav :global(.top__navchat) { display: flex; margin-top: 16px; font-size: 16px; }
-    .top__nav :global(.top__navchat a) { padding: 0 16px; min-height: 48px; }
     .burger { display: block; }
     .top__nav { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 8px 24px 24px;
       background: var(--white); box-shadow: 0 18px 30px rgb(54 48 43 / .14); font-size: 22px;
