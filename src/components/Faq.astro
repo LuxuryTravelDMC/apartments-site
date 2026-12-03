@@ -4,9 +4,12 @@
 import { site } from '../data/site';
 import { stays } from '../data/stays';
 const rule = (label: string) => stays.map((s) => `${s.title}: ${s.rules.find((r) => r.label === label)?.value ?? '—'}`).join(' · ');
+// just the time from a rule such as 'από 15:00' (the whole value if it has no time)
+const time = (s: (typeof stays)[number], label: string) => { const v = s.rules.find((r) => r.label === label)?.value ?? '—'; return v.match(/\d{1,2}:\d{2}/)?.[0] ?? v; };
 const b = site.booking;
 const items = [
-  { q: 'Τι ώρα είναι το check-in και το check-out;', a: `Άφιξη: ${rule('Άφιξη')}. Αναχώρηση: ${rule('Αναχώρηση')}.` },
+  // one sentence per home: "Phoenix Apartment: check-in 15:00, check-out 11:00."
+  { q: 'Τι ώρα είναι το check-in και το check-out;', a: stays.map((s) => `${s.title}: check-in ${time(s, 'Άφιξη')}, check-out ${time(s, 'Αναχώρηση')}.`).join(' ') },
   { q: 'Πώς γίνεται η άφιξη;', a: stays.map((s) => `${s.title}: ${s.arrival}`).join(' · ') },
   { q: 'Υπάρχει πάρκινγκ;', a: stays.map((s) => `${s.title}: ${s.parking}`).join(' · ') },
   { q: 'Πώς πληρώνω;', a: `Προκαταβολή ${b.deposit} ${b.depositWhen}. ${b.balance}. Τρόπος πληρωμής: ${site.paymentMethod}.` },
