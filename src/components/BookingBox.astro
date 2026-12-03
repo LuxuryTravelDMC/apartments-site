@@ -4,7 +4,6 @@
 // guest's email with the dates filled in, addressed to the email in site.ts.
 import { site } from '../data/site';
 import { stays, type Stay } from '../data/stays';
-import ChatButtons from './ChatButtons.astro';
 interface Props { stay?: Stay; layout?: 'bar' | 'box' }
 const { stay, layout = 'box' } = Astro.props;
 const options = stay ? [stay] : stays;
@@ -37,7 +36,6 @@ const names = Object.fromEntries(stays.map((s) => [s.slug, s.title]));
       <li>{site.booking.tax}</li>
       <li>Απαντάμε μέσα σε {site.booking.responseTime}. <a href="/terms">Όλοι οι όροι</a></li>
     </ul>
-    <div class="book__chat"><span class="small">Ερώτηση πριν κλείσετε;</span><ChatButtons compact /></div>
   </div>
   {stay && (stay.links.airbnb || stay.links.booking || stay.links.vrbo) && (
     <p class="small muted">Επίσης στο
@@ -79,12 +77,11 @@ const names = Object.fromEntries(stays.map((s) => [s.slug, s.title]));
   [data-theme='sea'] .book { background: var(--pine-light); border: 0; }
   [data-theme='city'] .book { border-radius: 0; }
   .book__terms { display: grid; gap: 10px; padding-top: 4px; border-top: 1px solid var(--line); }
-  .book--bar .book__terms { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; }
+  .book--bar .book__terms { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); align-items: center; column-gap: 32px; }
   .book--bar .book__perk { grid-column: 1 / -1; }
   .book__perk { margin: 8px 0 0; font-size: 15px; }
   .book__terms ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--ink-2); }
   .book--bar .book__terms ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-  .book__chat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   @media (max-width: 1000px) { .book--bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .book--bar .book__terms, .book--bar .book__terms ul { grid-template-columns: 1fr; } }
   @media (max-width: 760px) { .book--bar { grid-template-columns: 1fr; } }
   .book__price { font-size: 17px; }

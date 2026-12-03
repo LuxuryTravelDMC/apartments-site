@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import BookingBox from '../components/BookingBox.astro';
 import Photo from '../components/Photo.astro';
 import ReviewCarousel from '../components/ReviewCarousel.astro';
-import ChatButtons from '../components/ChatButtons.astro';
 import Faq from '../components/Faq.astro';
 import Blueprint from '../components/Blueprint.astro';
 import LineArt from '../components/LineArt.astro';
@@ -129,7 +128,7 @@ const reviewsFor = (place: string) => reviews.filter((r) => r.short && r.score &
       <h2 style="margin: 8px 0 16px">Γεια, είμαι {site.host.name}</h2>
       <p style="max-width: 640px; margin-bottom: 12px">{site.host.bio}</p>
       <p class="small muted" style="margin-bottom: 16px">Μιλάω: {site.host.languages}</p>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><ChatButtons /><a href="/host">Γνωρίστε μας →</a></div>
+      <a href="/host">Γνωρίστε μας →</a>
     </div>
   </section>
 

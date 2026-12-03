@@ -26,7 +26,7 @@ export const site = {
   // "Γιατί απευθείας" on the homepage: three short reasons.
   whyDirect: [
     { title: '[ΠΡΟΝΟΜΙΟ ΑΠΕΥΘΕΙΑΣ ΚΡΑΤΗΣΗΣ]', text: '[Μία πρόταση: τι κερδίζει ο επισκέπτης.]' },
-    { title: 'Μιλάτε με τον οικοδεσπότη', text: 'Χωρίς ενδιάμεσους: ρωτάτε ό,τι θέλετε πριν κλείσετε, με WhatsApp, Viber ή email.' },
+    { title: 'Μιλάτε με τον οικοδεσπότη', text: 'Χωρίς ενδιάμεσους: ρωτάτε ό,τι θέλετε πριν κλείσετε.' },
     { title: '[ΔΕΥΤΕΡΟ ΟΦΕΛΟΣ]', text: '[π.χ. ευέλικτο check-in ή συμβουλές για την περιοχή.]' },
   ],
   // Booking terms, shown next to every booking form, in the FAQ and on /terms.

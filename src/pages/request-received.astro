@@ -2,7 +2,6 @@
 // Shown after the booking box opens the guest's email with the request.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import ChatButtons from '../components/ChatButtons.astro';
 import { site } from '../data/site';
 const b = site.booking;
 ---
@@ -11,11 +10,10 @@ const b = site.booking;
     lead={`Ανοίξαμε το email σας με όλα τα στοιχεία συμπληρωμένα. Πατήστε «Αποστολή» και θα σας απαντήσουμε μέσα σε ${b.responseTime}.`} />
   <section class="wrap rr">
     <ol class="rr__steps">
-      <li><b>Στείλτε το email</b><span>Αν δεν άνοιξε, γράψτε μας στο <a href={`mailto:${site.email}`}>{site.email}</a> ή στο WhatsApp και στο Viber.</span></li>
+      <li><b>Στείλτε το email</b><span>Αν δεν άνοιξε, γράψτε μας στο <a href={`mailto:${site.email}`}>{site.email}</a>.</span></li>
       <li><b>Σας επιβεβαιώνουμε τη διαθεσιμότητα</b><span>Μέσα σε {b.responseTime}, με την τελική τιμή και τον τρόπο πληρωμής.</span></li>
       <li><b>Προκαταβολή {b.deposit}</b><span>Χρειάζεται {b.depositWhen}. {b.balance}.</span></li>
     </ol>
-    <ChatButtons />
     <p class="small muted" style="margin-top: 24px"><a href="/terms">Όροι κράτησης και ακύρωσης</a> · <a href="/">Πίσω στην αρχική</a></p>
   </section>
 </Base>

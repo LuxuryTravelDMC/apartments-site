@@ -3,7 +3,6 @@
 // so answers stay in step with the booking terms and each home's details.
 import { site } from '../data/site';
 import { stays } from '../data/stays';
-import ChatButtons from './ChatButtons.astro';
 const rule = (label: string) => stays.map((s) => `${s.title}: ${s.rules.find((r) => r.label === label)?.value ?? '—'}`).join(' · ');
 const b = site.booking;
 const items = [
@@ -13,7 +12,7 @@ const items = [
   { q: 'Πώς πληρώνω;', a: `Προκαταβολή ${b.deposit} ${b.depositWhen}. ${b.balance}. Τρόπος πληρωμής: ${site.paymentMethod}.` },
   { q: 'Τι γίνεται αν ακυρώσω;', a: b.cancellation },
   { q: 'Υπάρχουν επιπλέον χρεώσεις;', a: `${b.tax} ${b.extras}` },
-  { q: 'Πόσο γρήγορα απαντάτε;', a: `Σε αιτήματα κράτησης απαντάμε μέσα σε ${b.responseTime}. Για κάτι πιο γρήγορο, γράψτε μας στο WhatsApp ή στο Viber.` },
+  { q: 'Πόσο γρήγορα απαντάτε;', a: `Σε αιτήματα κράτησης απαντάμε μέσα σε ${b.responseTime}.` },
 ];
 ---
 <section class="wrap section faq" id="faq">
@@ -27,7 +26,7 @@ const items = [
       </details>
     ))}
   </div>
-  <div class="faq__more"><span>Δεν βρήκατε την απάντηση;</span><ChatButtons /><a href="/terms">Όλοι οι όροι κράτησης →</a></div>
+  <div class="faq__more"><span>Δεν βρήκατε την απάντηση;</span><a href="/contact">Γράψτε μας →</a><a href="/terms">Όλοι οι όροι κράτησης →</a></div>
 </section>
 <style>
   .faq__t { margin: 8px 0 28px; }
