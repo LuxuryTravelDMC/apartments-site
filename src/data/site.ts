@@ -32,7 +32,7 @@ export const site = {
   // Booking terms, shown next to every booking form, in the FAQ and on /terms.
   booking: {
     responseTime: '5 ώρες',
-    deposit: '[Χ]%',
+    deposit: '30% του συνολικού ποσού',
     depositWhen: 'για να επιβεβαιωθεί η κράτηση',
     balance: '[ΠΟΤΕ ΠΛΗΡΩΝΕΤΑΙ ΤΟ ΥΠΟΛΟΙΠΟ]',
     cancellation: 'Δωρεάν ακύρωση έως 7 ημέρες πριν από την άφιξη.',
@@ -40,7 +40,7 @@ export const site = {
   },
   // Big photo at the top of the homepage (name of a photo in photos/).
   heroPhoto: 'home/hero', // placeholder photo for the big hero, to be replaced
-  paymentMethod: '[ΤΡΟΠΟΣ ΠΛΗΡΩΜΗΣ]',
+  paymentMethod: 'κάρτα',
   // true: search engines are asked not to list the site. When the site goes
   // live, set this to false and delete the first block of public/_headers.
   hideFromSearch: true,
