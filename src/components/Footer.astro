@@ -21,6 +21,8 @@ import { stays } from '../data/stays';
     <div>
       <div class="foot__h">Στοιχεία</div>
       {stays.map((s) => <div>ΑΜΑ {s.place}: {s.ama}</div>)}
+      <div style="margin-top: 12px"><a href="/terms">Όροι κράτησης και ακύρωσης</a></div>
+      <div><a href="/privacy">Πολιτική απορρήτου</a></div>
     </div>
   </div>
   <div class="wrap foot__bottom">© {new Date().getFullYear()} <span data-brand>{site.name}</span></div>

@@ -20,6 +20,7 @@ const w = (n: string, one: string, many: string) => `${n} ${n === '1' ? one : ma
 const facts = [w(s.facts.guests, 'άτομο', 'άτομα'), w(s.facts.bedrooms, 'υπνοδωμάτιο', 'υπνοδωμάτια'), w(s.facts.beds, 'κρεβάτι', 'κρεβάτια'), w(s.facts.baths, 'μπάνιο', 'μπάνια')];
 if (s.size) facts.push(`${s.size} τ.μ.`);
 const pad = (i: number) => String(i + 1).padStart(2, '0');
+const ruleOf = (label: string) => s.rules.find((r) => r.label === label)?.value ?? '—';
 ---
 <Base title={`${s.title} · ${site.name}`} description={s.short} theme={s.theme}>
   <section class="wrap" style="padding-top: 40px">
@@ -58,7 +59,14 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     )}
   </section>
 
-  <section class="wrap split" style="padding-top: 72px">
+  <section class="wrap glance" aria-label="Με μια ματιά">
+    <div class="glance__i"><span>Check-in</span><b>{ruleOf('Άφιξη')}</b></div>
+    <div class="glance__i"><span>Check-out</span><b>{ruleOf('Αναχώρηση')}</b></div>
+    <div class="glance__i"><span>Άφιξη</span><b>{s.arrival}</b></div>
+    <div class="glance__i"><span>Πάρκινγκ</span><b>{s.parking}</b></div>
+  </section>
+
+  <section class="wrap split" style="padding-top: 56px">
     <div class="main">
       <div class="label">Το διαμέρισμα</div>
       <p class="lead">{s.description}</p>
@@ -92,9 +100,18 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
           src={`https://www.google.com/maps?q=${s.geo.lat},${s.geo.lng}&z=16&hl=el&output=embed`}></iframe>
         <a class="map__open" href={`https://www.google.com/maps/search/?api=1&query=${s.geo.lat},${s.geo.lng}`} target="_blank" rel="noopener">Άνοιγμα στο Google Maps ↗</a>
       </div>
-      <table class="side spec near">
-        <tbody>{s.nearby.map((n, i) => <tr><td class="num">{pad(i)}</td><th scope="row">{n.name}</th><td class="near__d">{n.time}</td></tr>)}</tbody>
-      </table>
+      <div class="side">
+        <table class="spec near">
+          <tbody>{s.nearby.map((n, i) => <tr><td class="num">{pad(i)}</td><th scope="row">{n.name}</th><td class="near__d">{n.time}</td></tr>)}</tbody>
+        </table>
+        <h3 class="near__h">Πώς θα έρθετε</h3>
+        <table class="spec near getthere">
+          <tbody>
+            {s.getThere.map((g, i) => <tr><td class="num">{pad(i)}</td><th scope="row">{g.label}</th><td class="near__d">{g.value}</td></tr>)}
+            <tr><td class="num">{pad(s.getThere.length)}</td><th scope="row">Πάρκινγκ</th><td class="near__d">{s.parking}</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -205,4 +222,12 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .map__open { position: absolute; left: 12px; bottom: 12px; padding: 10px 14px; border-radius: 4px; background: var(--bg); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgb(0 0 0 / .14); }
   .map__open:hover { background: #fff; }
   @media (max-width: 700px) { .map { height: 320px; } }
+  .glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 32px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius, 6px); overflow: hidden; }
+  .glance__i { background: var(--bg); padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; }
+  .glance__i span { font-size: 13px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+  .glance__i b { font-weight: 600; font-size: 16px; }
+  .near__h { margin: 28px 0 8px; font-size: 18px; }
+  @media (max-width: 760px) { .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .getthere th { width: 42%; }
+  .getthere td.near__d { white-space: normal; text-align: left; font-weight: 500; }
 </style>

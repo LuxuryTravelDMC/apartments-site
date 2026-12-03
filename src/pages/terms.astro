@@ -1,0 +1,41 @@
+---
+// Booking terms: everything comes from site.booking and each home's rules,
+// so this page always matches the booking box and the FAQ.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+import { stays } from '../data/stays';
+const b = site.booking;
+---
+<Base title={`Όροι κράτησης · ${site.name}`}>
+  <PageHead label="Όροι" title="Όροι κράτησης και ακύρωσης" lead="Όλα όσα ισχύουν όταν κλείνετε απευθείας μαζί μας, σε μία σελίδα." />
+  <section class="wrap legal">
+    <h2>Πώς γίνεται η κράτηση</h2>
+    <p>Στέλνετε αίτημα με τις ημερομηνίες σας. Σας απαντάμε μέσα σε {b.responseTime} με τη διαθεσιμότητα και την τελική τιμή. Η κράτηση επιβεβαιώνεται με την προκαταβολή.</p>
+    <h2>Πληρωμή</h2>
+    <ul>
+      <li>Προκαταβολή {b.deposit} {b.depositWhen}.</li>
+      <li>{b.balance}.</li>
+      <li>Τρόπος πληρωμής: {site.paymentMethod}.</li>
+    </ul>
+    <h2>Ακύρωση</h2>
+    <p>{b.cancellation}</p>
+    <h2>Φόροι και επιπλέον χρεώσεις</h2>
+    <p>{b.tax} {b.extras}</p>
+    <h2>Κανόνες ανά διαμέρισμα</h2>
+    {stays.map((s) => (
+      <div class="legal__stay">
+        <h3>{s.title} · {s.place}</h3>
+        <ul>{s.rules.map((r) => <li><b>{r.label}:</b> {r.value}</li>)}<li><b>ΑΜΑ:</b> {s.ama}</li></ul>
+      </div>
+    ))}
+    <p class="small muted">[Να ελεγχθεί από λογιστή ή νομικό πριν βγει το site.]</p>
+  </section>
+</Base>
+<style>
+  .legal { max-width: 820px; padding-top: 8px; }
+  .legal h2 { font-size: 26px; margin: 40px 0 12px; }
+  .legal h3 { font-size: 19px; margin: 20px 0 8px; }
+  .legal p, .legal li { color: var(--ink-2); }
+  .legal ul { padding-left: 20px; display: grid; gap: 6px; }
+</style>

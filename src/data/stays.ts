@@ -31,6 +31,11 @@ export interface Stay {
   zonePhotos?: { name: string; alt: string }[];
   rating?: { score: string; source: string; count: string };
   nearby: { name: string; time: string }[];
+  // At a glance on the property page and in the FAQ.
+  arrival: string;   // how guests get in (e.g. self check-in with a key box)
+  parking: string;
+  // How to get there: shown under the distances next to the map.
+  getThere: { label: string; value: string }[];
   mapQuery: string;
   geo: { lat: number; lng: number }; // map pin (from Google Maps)
   links: { airbnb: string; booking: string; vrbo: string };
@@ -87,6 +92,13 @@ export const stays: Stay[] = [
       { name: 'Σιδηροδρομικός σταθμός', time: '3,9 χλμ.' },
       { name: 'Αεροδρόμιο Μακεδονία', time: '19 χλμ.' },
     ],
+    arrival: '[ΠΩΣ ΓΙΝΕΤΑΙ Η ΑΦΙΞΗ, π.χ. self check-in με κλειδοθήκη]',
+    parking: 'Στον δρόμο. Στη γειτονιά βρίσκετε εύκολα θέση.',
+    getThere: [
+      { label: 'Από το αεροδρόμιο', value: '[π.χ. 25 λεπτά με ταξί, περίπου Χ €]' },
+      { label: 'Προς το κέντρο', value: '[π.χ. λεωφορείο Χ, 20 λεπτά]' },
+      { label: 'Από τον σταθμό τρένων', value: '[π.χ. 10 λεπτά με ταξί]' },
+    ],
     mapQuery: 'Κοσμά Αιτωλού 9, Θεσσαλονίκη 564 30',
     geo: { lat: 40.6714011, lng: 22.9330939 },
     links: { airbnb: '', booking: 'https://www.booking.com/hotel/gr/phoenix-studio-9.html', vrbo: '' },
@@ -120,6 +132,13 @@ export const stays: Stay[] = [
       { name: 'Κέντρο Νέων Μουδανιών', time: '[Χ] χλμ.' },
       { name: 'Κέντρο Θεσσαλονίκης', time: '[Χ] χλμ.' },
       { name: 'Αεροδρόμιο Μακεδονία', time: '[Χ] χλμ.' },
+    ],
+    arrival: '[ΠΩΣ ΓΙΝΕΤΑΙ Η ΑΦΙΞΗ]',
+    parking: '[ΣΤΑΘΜΕΥΣΗ, π.χ. δωρεάν μέσα στην αυλή]',
+    getThere: [
+      { label: 'Από το αεροδρόμιο', value: '[π.χ. 45 λεπτά με αυτοκίνητο]' },
+      { label: 'Από τη Θεσσαλονίκη', value: '[π.χ. 1 ώρα με αυτοκίνητο ή ΚΤΕΛ]' },
+      { label: 'Προς την παραλία', value: '[π.χ. Χ λεπτά με τα πόδια]' },
     ],
     mapQuery: 'Καλόλιμνου 51, Νέα Μουδανιά 632 00',
     geo: { lat: 40.2390307, lng: 23.2914585 },

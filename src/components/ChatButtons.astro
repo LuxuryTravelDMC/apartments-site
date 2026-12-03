@@ -1,0 +1,21 @@
+---
+// WhatsApp and Viber buttons. Until a number is set in src/data/site.ts
+// (messaging), both lead to the contact page.
+import { chat } from '../data/site';
+interface Props { compact?: boolean; class?: string }
+const { compact = false, class: cls } = Astro.props;
+const ext = (h: string) => h.startsWith('http') || h.startsWith('viber');
+---
+<div class:list={['chatb', compact && 'chatb--compact', cls]}>
+  <a class="chatb__a" href={chat.whatsapp} target={ext(chat.whatsapp) ? '_blank' : undefined} rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5 5.2 15A7.5 7.5 0 1 1 8.6 18z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>WhatsApp</a>
+  <a class="chatb__a" href={chat.viber} rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5 5.2 15A7.5 7.5 0 1 1 8.6 18z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Viber</a>
+</div>
+<style>
+  .chatb { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chatb__a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: 999px; color: inherit; font-weight: 600; font-size: 14px; text-decoration: none; transition: background .2s; }
+  .chatb__a:hover { background: rgb(54 48 43 / .07); }
+  .chatb__a svg { width: 18px; height: 18px; }
+  .chatb--compact .chatb__a { min-height: 36px; padding: 0 12px; font-size: 13.5px; }
+</style>

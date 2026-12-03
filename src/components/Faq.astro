@@ -1,0 +1,42 @@
+---
+// Frequently asked questions, built from the data in site.ts and stays.ts,
+// so answers stay in step with the booking terms and each home's details.
+import { site } from '../data/site';
+import { stays } from '../data/stays';
+import ChatButtons from './ChatButtons.astro';
+const rule = (label: string) => stays.map((s) => `${s.title}: ${s.rules.find((r) => r.label === label)?.value ?? '—'}`).join(' · ');
+const b = site.booking;
+const items = [
+  { q: 'Τι ώρα είναι το check-in και το check-out;', a: `Άφιξη: ${rule('Άφιξη')}. Αναχώρηση: ${rule('Αναχώρηση')}.` },
+  { q: 'Πώς γίνεται η άφιξη;', a: stays.map((s) => `${s.title}: ${s.arrival}`).join(' · ') },
+  { q: 'Υπάρχει πάρκινγκ;', a: stays.map((s) => `${s.title}: ${s.parking}`).join(' · ') },
+  { q: 'Πώς πληρώνω;', a: `Προκαταβολή ${b.deposit} ${b.depositWhen}. ${b.balance}. Τρόπος πληρωμής: ${site.paymentMethod}.` },
+  { q: 'Τι γίνεται αν ακυρώσω;', a: b.cancellation },
+  { q: 'Υπάρχουν επιπλέον χρεώσεις;', a: `${b.tax} ${b.extras}` },
+  { q: 'Πόσο γρήγορα απαντάτε;', a: `Σε αιτήματα κράτησης απαντάμε μέσα σε ${b.responseTime}. Για κάτι πιο γρήγορο, γράψτε μας στο WhatsApp ή στο Viber.` },
+];
+---
+<section class="wrap section faq" id="faq">
+  <div class="label">Συχνές ερωτήσεις</div>
+  <h2 class="faq__t">Πριν κλείσετε</h2>
+  <div class="faq__list">
+    {items.map((it) => (
+      <details class="faq__item">
+        <summary>{it.q}</summary>
+        <p>{it.a}</p>
+      </details>
+    ))}
+  </div>
+  <div class="faq__more"><span>Δεν βρήκατε την απάντηση;</span><ChatButtons /><a href="/terms">Όλοι οι όροι κράτησης →</a></div>
+</section>
+<style>
+  .faq__t { margin: 8px 0 28px; }
+  .faq__list { border-top: 1px solid var(--line); max-width: 860px; }
+  .faq__item { border-bottom: 1px solid var(--line); }
+  .faq__item summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative; font-weight: 600; font-size: 18px; }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary::after { content: '+'; position: absolute; right: 4px; top: 50%; translate: 0 -50%; font-size: 26px; font-weight: 400; transition: rotate .25s; }
+  .faq__item[open] summary::after { rotate: 45deg; }
+  .faq__item p { margin: 0 0 22px; color: var(--ink-2); max-width: 720px; }
+  .faq__more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; }
+</style>

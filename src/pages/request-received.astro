@@ -1,0 +1,28 @@
+---
+// Shown after the booking box opens the guest's email with the request.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ChatButtons from '../components/ChatButtons.astro';
+import { site } from '../data/site';
+const b = site.booking;
+---
+<Base title={`Το αίτημά σας · ${site.name}`}>
+  <PageHead label="Αίτημα κράτησης" title="Σχεδόν έτοιμο."
+    lead={`Ανοίξαμε το email σας με όλα τα στοιχεία συμπληρωμένα. Πατήστε «Αποστολή» και θα σας απαντήσουμε μέσα σε ${b.responseTime}.`} />
+  <section class="wrap rr">
+    <ol class="rr__steps">
+      <li><b>Στείλτε το email</b><span>Αν δεν άνοιξε, γράψτε μας στο <a href={`mailto:${site.email}`}>{site.email}</a> ή στο WhatsApp και στο Viber.</span></li>
+      <li><b>Σας επιβεβαιώνουμε τη διαθεσιμότητα</b><span>Μέσα σε {b.responseTime}, με την τελική τιμή και τον τρόπο πληρωμής.</span></li>
+      <li><b>Προκαταβολή {b.deposit}</b><span>Χρειάζεται {b.depositWhen}. {b.balance}.</span></li>
+    </ol>
+    <ChatButtons />
+    <p class="small muted" style="margin-top: 24px"><a href="/terms">Όροι κράτησης και ακύρωσης</a> · <a href="/">Πίσω στην αρχική</a></p>
+  </section>
+</Base>
+<style>
+  .rr { padding-top: 16px; }
+  .rr__steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 32px; display: grid; gap: 1px; max-width: 760px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .rr__steps li { counter-increment: s; background: var(--bg); padding: 20px 24px 20px 72px; position: relative; display: grid; gap: 4px; }
+  .rr__steps li::before { content: counter(s); position: absolute; left: 24px; top: 18px; width: 32px; height: 32px; border-radius: 50%; background: var(--honey); display: grid; place-items: center; font-weight: 700; }
+  .rr__steps span { color: var(--ink-2); }
+</style>

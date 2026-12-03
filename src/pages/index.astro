@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import BookingBox from '../components/BookingBox.astro';
 import Photo from '../components/Photo.astro';
 import ReviewCarousel from '../components/ReviewCarousel.astro';
+import ChatButtons from '../components/ChatButtons.astro';
+import Faq from '../components/Faq.astro';
 import Blueprint from '../components/Blueprint.astro';
 import LineArt from '../components/LineArt.astro';
 import { site } from '../data/site';
@@ -79,10 +81,12 @@ const reviewsFor = (place: string) => reviews.filter((r) => r.short && r.score &
   </section>
 
   <section class="band band--gray">
-    <div class="wrap grid why">
-      <div><h3>Μιλάτε απευθείας μαζί μας</h3><p class="muted">Ό,τι χρειαστείτε, πριν και κατά τη διαμονή σας.</p></div>
-      <div><h3>Άμεση επιβεβαίωση</h3><p class="muted">Ασφαλής online κράτηση με {site.paymentMethod}.</p></div>
-      <div><h3>{site.directPerk.title}</h3><p class="muted">{site.directPerk.text}</p></div>
+    <div class="wrap">
+      <div class="label">Γιατί απευθείας</div>
+      <h2 style="margin: 8px 0 28px">Κλείστε εδώ, όχι σε πλατφόρμα</h2>
+      <div class="grid why">
+        {site.whyDirect.map((w) => <div><h3>{w.title}</h3><p class="muted">{w.text}</p></div>)}
+      </div>
     </div>
   </section>
 
@@ -125,9 +129,11 @@ const reviewsFor = (place: string) => reviews.filter((r) => r.short && r.score &
       <h2 style="margin: 8px 0 16px">Γεια, είμαι {site.host.name}</h2>
       <p style="max-width: 640px; margin-bottom: 12px">{site.host.bio}</p>
       <p class="small muted" style="margin-bottom: 16px">Μιλάω: {site.host.languages}</p>
-      <a href="/host">Γνωρίστε μας →</a>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><ChatButtons /><a href="/host">Γνωρίστε μας →</a></div>
     </div>
   </section>
+
+  <Faq />
 </Base>
 <script>
   // The collage photo follows the room lit in the drawing (bp:zone event).
