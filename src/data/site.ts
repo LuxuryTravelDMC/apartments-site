@@ -31,13 +31,12 @@ export const site = {
   ],
   // Booking terms, shown next to every booking form, in the FAQ and on /terms.
   booking: {
-    responseTime: '[Χ ΩΡΕΣ]',
+    responseTime: '5 ώρες',
     deposit: '[Χ]%',
     depositWhen: 'για να επιβεβαιωθεί η κράτηση',
     balance: '[ΠΟΤΕ ΠΛΗΡΩΝΕΤΑΙ ΤΟ ΥΠΟΛΟΙΠΟ]',
-    cancellation: '[ΠΟΛΙΤΙΚΗ ΑΚΥΡΩΣΗΣ, π.χ. δωρεάν ακύρωση έως Χ μέρες πριν]',
-    tax: 'Το τέλος ανθεκτικότητας (ΤΑΚΚ) χρεώνεται ξεχωριστά, [Χ] € τη βραδιά.',
-    extras: '[ΑΛΛΕΣ ΧΡΕΩΣΕΙΣ, π.χ. καθαριότητα, ή «Καμία άλλη χρέωση»]',
+    cancellation: 'Δωρεάν ακύρωση έως 7 ημέρες πριν από την άφιξη.',
+    finalPrice: 'Η τιμή είναι τελική, χωρίς επιπλέον χρεώσεις.',
   },
   // Big photo at the top of the homepage (name of a photo in photos/).
   heroPhoto: 'home/hero', // placeholder photo for the big hero, to be replaced

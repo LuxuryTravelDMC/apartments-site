@@ -11,7 +11,6 @@ const items = [
   { q: 'Υπάρχει πάρκινγκ;', a: stays.map((s) => `${s.title}: ${s.parking}`).join(' · ') },
   { q: 'Πώς πληρώνω;', a: `Προκαταβολή ${b.deposit} ${b.depositWhen}. ${b.balance}. Τρόπος πληρωμής: ${site.paymentMethod}.` },
   { q: 'Τι γίνεται αν ακυρώσω;', a: b.cancellation },
-  { q: 'Υπάρχουν επιπλέον χρεώσεις;', a: `${b.tax} ${b.extras}` },
   { q: 'Πόσο γρήγορα απαντάτε;', a: `Σε αιτήματα κράτησης απαντάμε μέσα σε ${b.responseTime}.` },
 ];
 ---

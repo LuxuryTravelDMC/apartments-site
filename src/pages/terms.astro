@@ -20,8 +20,8 @@ const b = site.booking;
     </ul>
     <h2>Ακύρωση</h2>
     <p>{b.cancellation}</p>
-    <h2>Φόροι και επιπλέον χρεώσεις</h2>
-    <p>{b.tax} {b.extras}</p>
+    <h2>Τιμή</h2>
+    <p>{b.finalPrice}</p>
     <h2>Κανόνες ανά διαμέρισμα</h2>
     {stays.map((s) => (
       <div class="legal__stay">

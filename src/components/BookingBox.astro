@@ -33,7 +33,7 @@ const names = Object.fromEntries(stays.map((s) => [s.slug, s.title]));
     <ul class="small">
       <li>Προκαταβολή {site.booking.deposit} {site.booking.depositWhen}</li>
       <li>{site.booking.cancellation}</li>
-      <li>{site.booking.tax}</li>
+      <li>{site.booking.finalPrice}</li>
       <li>Απαντάμε μέσα σε {site.booking.responseTime}. <a href="/terms">Όλοι οι όροι</a></li>
     </ul>
   </div>
