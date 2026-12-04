@@ -7,15 +7,24 @@ import { stays as allStays, type Stay } from '../data/stays';
 // page (<Faq stay={s} />): only that home's answers, without its name in front.
 const { stay } = Astro.props as { stay?: Stay };
 const stays = stay ? [stay] : allStays;
-const per = (fn: (s: Stay) => string, sep = ' ') => stays.map((s) => (stay ? fn(s) : `${s.title}: ${fn(s)}`)).join(sep);
+// Homepage: when every home has the same answer it is written once ("Και στα δύο
+// διαμερίσματα: …" / "Σε όλα τα διαμερίσματα: …"); when they differ, home by home.
+// Works the same with 2 or 10 homes, nothing to set by hand.
+const dot = (t: string) => (/[.!;]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`);
+const per = (fn: (s: Stay) => string) => {
+  const answers = stays.map((s) => dot(fn(s)));
+  if (stay) return answers[0];
+  if (answers.every((a) => a === answers[0])) return `${stays.length === 2 ? 'Και στα δύο διαμερίσματα' : 'Σε όλα τα διαμερίσματα'}: ${answers[0]}`;
+  return stays.map((s, i) => `${s.title}: ${answers[i]}`).join('\n'); // one line per home (pre-line below)
+};
 // just the time from a rule such as 'από 15:00' (the whole value if it has no time)
 const time = (s: Stay, label: string) => { const v = s.rules.find((r) => r.label === label)?.value ?? '—'; return v.match(/\d{1,2}:\d{2}/)?.[0] ?? v; };
 const b = site.booking;
 const items = [
   // one sentence per home: "Phoenix Apartment: check-in 15:00, check-out 11:00."
-  { q: 'Τι ώρα είναι το check-in και το check-out;', a: per((s) => `${stay ? 'Check-in' : 'check-in'} ${time(s, 'Άφιξη')}, check-out ${time(s, 'Αναχώρηση')}.`) },
-  { q: 'Πώς γίνεται η άφιξη;', a: per((s) => s.arrival, ' · ') },
-  { q: 'Υπάρχει πάρκινγκ;', a: per((s) => s.parking, ' · ') },
+  { q: 'Τι ώρα είναι το check-in και το check-out;', a: per((s) => `check-in ${time(s, 'Άφιξη')}, check-out ${time(s, 'Αναχώρηση')}`).replace(/^check-in/, 'Check-in') },
+  { q: 'Πώς γίνεται η άφιξη;', a: per((s) => s.arrival) },
+  { q: 'Υπάρχει πάρκινγκ;', a: per((s) => s.parking) },
   { q: 'Πώς πληρώνω;', a: `Προκαταβολή ${b.deposit} ${b.depositWhen}. ${b.balance}. Τρόπος πληρωμής: ${site.paymentMethod}.` },
   { q: 'Τι γίνεται αν ακυρώσω;', a: b.cancellation },
   { q: 'Πόσο γρήγορα απαντάτε;', a: `Σε αιτήματα κράτησης απαντάμε μέσα σε ${b.responseTime}.` },
@@ -42,6 +51,6 @@ const items = [
   .faq__item summary::-webkit-details-marker { display: none; }
   .faq__item summary::after { content: '+'; position: absolute; right: 4px; top: 50%; translate: 0 -50%; font-size: 26px; font-weight: 400; transition: rotate .25s; }
   .faq__item[open] summary::after { rotate: 45deg; }
-  .faq__item p { margin: 0 0 22px; color: var(--ink-2); max-width: 720px; }
+  .faq__item p { margin: 0 0 22px; color: var(--ink-2); max-width: 720px; white-space: pre-line; }
   .faq__more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; }
 </style>
