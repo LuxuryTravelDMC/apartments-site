@@ -79,6 +79,18 @@ const reviewsFor = (place: string) => reviews.filter((r) => r.short && r.score &
     </div>
   </section>
 
+  <!-- reviews right after the apartments: first "see it", then "others loved it" -->
+  <section class="wrap section">
+    <div class="label">Κριτικές</div>
+    <h2 style="margin: 8px 0 12px">Τι λένε οι επισκέπτες</h2>
+    <p class="muted ratings" style="margin-bottom: 32px">
+      {ratings.map((r, i) => (
+        <span>{i > 0 && ' · '}{r.score ? `${r.score} στο ` : 'και στο '}{reviewSources[r.src] ? <a href={reviewSources[r.src]} target="_blank" rel="noopener">{r.src} ↗</a> : r.src}{r.count && ` ${r.count}`}</span>
+      ))}
+    </p>
+    <ReviewCarousel />
+  </section>
+
   <section class="band band--gray">
     <div class="wrap">
       <div class="label">Γιατί απευθείας</div>
@@ -96,17 +108,6 @@ const reviewsFor = (place: string) => reviews.filter((r) => r.short && r.score &
         {stays.map((st) => <a href={`/${st.slug}`}><span>{st.place}</span><small>{st.title} · {st.area}</small></a>)}
       </div>
     </div>
-  </section>
-
-  <section class="wrap section">
-    <div class="label">Κριτικές</div>
-    <h2 style="margin: 8px 0 12px">Τι λένε οι επισκέπτες</h2>
-    <p class="muted ratings" style="margin-bottom: 32px">
-      {ratings.map((r, i) => (
-        <span>{i > 0 && ' · '}{r.score ? `${r.score} στο ` : 'και στο '}{reviewSources[r.src] ? <a href={reviewSources[r.src]} target="_blank" rel="noopener">{r.src} ↗</a> : r.src}{r.count && ` ${r.count}`}</span>
-      ))}
-    </p>
-    <ReviewCarousel />
   </section>
 
   <section id="guides" class="band band--honey">

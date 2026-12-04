@@ -2,16 +2,20 @@
 // Frequently asked questions, built from the data in site.ts and stays.ts,
 // so answers stay in step with the booking terms and each home's details.
 import { site } from '../data/site';
-import { stays } from '../data/stays';
-const rule = (label: string) => stays.map((s) => `${s.title}: ${s.rules.find((r) => r.label === label)?.value ?? '—'}`).join(' · ');
+import { stays as allStays, type Stay } from '../data/stays';
+// On the homepage: answers for every home ("Phoenix Apartment: …"). On an apartment
+// page (<Faq stay={s} />): only that home's answers, without its name in front.
+const { stay } = Astro.props as { stay?: Stay };
+const stays = stay ? [stay] : allStays;
+const per = (fn: (s: Stay) => string, sep = ' ') => stays.map((s) => (stay ? fn(s) : `${s.title}: ${fn(s)}`)).join(sep);
 // just the time from a rule such as 'από 15:00' (the whole value if it has no time)
-const time = (s: (typeof stays)[number], label: string) => { const v = s.rules.find((r) => r.label === label)?.value ?? '—'; return v.match(/\d{1,2}:\d{2}/)?.[0] ?? v; };
+const time = (s: Stay, label: string) => { const v = s.rules.find((r) => r.label === label)?.value ?? '—'; return v.match(/\d{1,2}:\d{2}/)?.[0] ?? v; };
 const b = site.booking;
 const items = [
   // one sentence per home: "Phoenix Apartment: check-in 15:00, check-out 11:00."
-  { q: 'Τι ώρα είναι το check-in και το check-out;', a: stays.map((s) => `${s.title}: check-in ${time(s, 'Άφιξη')}, check-out ${time(s, 'Αναχώρηση')}.`).join(' ') },
-  { q: 'Πώς γίνεται η άφιξη;', a: stays.map((s) => `${s.title}: ${s.arrival}`).join(' · ') },
-  { q: 'Υπάρχει πάρκινγκ;', a: stays.map((s) => `${s.title}: ${s.parking}`).join(' · ') },
+  { q: 'Τι ώρα είναι το check-in και το check-out;', a: per((s) => `${stay ? 'Check-in' : 'check-in'} ${time(s, 'Άφιξη')}, check-out ${time(s, 'Αναχώρηση')}.`) },
+  { q: 'Πώς γίνεται η άφιξη;', a: per((s) => s.arrival, ' · ') },
+  { q: 'Υπάρχει πάρκινγκ;', a: per((s) => s.parking, ' · ') },
   { q: 'Πώς πληρώνω;', a: `Προκαταβολή ${b.deposit} ${b.depositWhen}. ${b.balance}. Τρόπος πληρωμής: ${site.paymentMethod}.` },
   { q: 'Τι γίνεται αν ακυρώσω;', a: b.cancellation },
   { q: 'Πόσο γρήγορα απαντάτε;', a: `Σε αιτήματα κράτησης απαντάμε μέσα σε ${b.responseTime}.` },

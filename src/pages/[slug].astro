@@ -5,6 +5,7 @@ import BookingBox from '../components/BookingBox.astro';
 import Photo from '../components/Photo.astro';
 import Blueprint from '../components/Blueprint.astro';
 import CtaBlock from '../components/CtaBlock.astro';
+import Faq from '../components/Faq.astro';
 import { site } from '../data/site';
 import { stays, type Stay } from '../data/stays';
 
@@ -114,6 +115,8 @@ const ruleOf = (label: string) => s.rules.find((r) => r.label === label)?.value 
       </div>
     </div>
   </section>
+
+  <Faq stay={s} />
 
   <CtaBlock title="Κλείστε απευθείας." tone={s.theme === 'sea' ? 'pine' : 'honey'} button={{ href: '/contact', label: 'Επικοινωνήστε μαζί μας' }}>
     <a href="#book"><span>Ημερομηνίες</span><small>Δείτε διαθεσιμότητα για το {s.title}</small></a>
